@@ -1,13 +1,12 @@
 # Site settings
 title: Denny's Blog
-header-img: img/home-bg.jpg
+author: Denny Abraham Cheriyan
 email: dennyac@gmail.com
 description: "Tech Blog"
 baseurl: ""
 url: "http://dennyac.com"
 twitter_username: d3nnyac
 github_username:  dennyac
-facebook_username:  dennyac
 youtube_url: "https://www.youtube.com/channel/UCyFOdJqkeHe8xhiSjTdmh3g"
 stackoverflow_url: "http://stackoverflow.com/users/2072191/denny-abraham-cheriyan"
 linkedin_url: "https://www.linkedin.com/in/dennyac"
@@ -16,10 +15,9 @@ linkedin_url: "https://www.linkedin.com/in/dennyac"
 markdown: kramdown
 highlighter: rouge
 permalink: pretty
-paginate: 5
 disable_disk_cache: true
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
+exclude: ["README.md", "LICENSE", "mise.toml", "Gemfile", "Gemfile.lock"]
 
-#For sitemap generation	
 plugins:
+  - jekyll-feed
   - jekyll-sitemap

@@ -5,8 +5,6 @@ description: "Open Source Contributions"
 subtitle:    "List of open source contributions to date"
 date:        2019-05-30 12:00:00
 author:      "Denny Abraham Cheriyan"
-header-img:  "img/post-bg-01.jpg"
-comments:    true
 ---
 
 During my daily work, whenever I notice bugs, lack of documentation or features that could be useful in open source software I use, I make an attempt to contribute back during my free time. Maintainers generally welcome contributions, guide you and give good feedback during the process. I get pretty excited when an open source contribution gets accepted. Just compiling a list of contributions I've made so far.
