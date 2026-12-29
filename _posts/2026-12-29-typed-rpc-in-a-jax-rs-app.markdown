@@ -7,7 +7,9 @@ date:        2026-12-29 00:00:00
 author:      "Denny Abraham Cheriyan"
 ---
 
-Say you have a Java service built on JAX-RS, and you want to define an API in a `.proto` file and generate both sides of it. The usual answer is gRPC, which typically means running a second server next to the one you already have, with its own port, interceptors and auth.
+Say two of your services talk over JSON. One has a JAX-RS resource, the other a hand-written client, and nothing keeps them in sync.
+
+One fix is to define the API once, in a `.proto` file, and generate both sides from it. The usual way to do that is gRPC, which typically means running a second server next to the one you already have, with its own port, interceptors and auth.
 
 [Twirp](https://github.com/twitchtv/twirp) is a simpler option. It's an RPC protocol from Twitch where every call is an HTTP `POST` with a protobuf or JSON body. That maps neatly onto a JAX-RS resource, so I built [jaxrs-twirp](https://github.com/dennyac/jaxrs-twirp), which generates that resource, and a matching client, from your `.proto` file.
 
@@ -45,7 +47,7 @@ Add the `dropwizard-twirp` dependency:
 </dependency>
 ```
 
-Then add the [protoc plugin to your Maven build](https://github.com/dennyac/jaxrs-twirp/blob/main/jaxrs-twirp-protoc/README.md#maven) and run `mvn compile`. Besides the usual message classes, you get three things:
+Then add the [protoc plugin to your Maven build](https://github.com/dennyac/jaxrs-twirp/blob/eae5eb2d2adc3292a5b03039a7ece74f374a4f55/jaxrs-twirp-protoc/README.md#maven) and run `mvn compile`. Besides the usual message classes, you get three things:
 
 - `Haberdasher`, a plain Java interface
 - `HaberdasherResource`, a JAX-RS resource that wraps an implementation of it
@@ -97,7 +99,15 @@ It runs on the same port and in the same Jersey environment as your REST endpoin
 
 ## Call it
 
-With `curl`:
+Start the app with Dropwizard's `server` argument:
+
+```bash
+mvn compile exec:java \
+  -Dexec.mainClass=com.example.haberdasher.HatApplication \
+  -Dexec.args=server
+```
+
+Then call it with `curl`:
 
 ```bash
 curl -H 'Content-Type: application/json' \
@@ -129,7 +139,7 @@ The client and the server share the `Haberdasher` interface, so in a test you ca
 ## When not to use it
 
 - **You need streaming.** Twirp is request/response only. Use gRPC.
-- **You're on Spring or Undertow and only need a server.** Look at [Flit](https://github.com/github/flit), which supports both.
+- **You only need a server.** [Flit](https://github.com/github/flit) generates Twirp servers for JAX-RS, Jakarta EE, Spring and Undertow. It doesn't generate clients, and it's published to GitHub Packages, which needs a token.
 - **You need a stable API today.** This is a 0.x release, so things may change between minor versions.
 - **You use protobuf editions.** Those aren't supported yet.
 
