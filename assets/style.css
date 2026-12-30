@@ -4,6 +4,13 @@
   --link: #0b5fca;
   --bg: #ffffff;
   --rule: #d8dee4;
+  --code-comment: #59636e;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-constant: #0550ae;
+  --code-type: #953800;
+  --code-function: #6639ba;
+  --code-tag: #116329;
   color-scheme: light dark;
 }
 
@@ -14,6 +21,13 @@
     --link: #6cb0ff;
     --bg: #0d1117;
     --rule: #30363d;
+    --code-comment: #9198a1;
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-constant: #79c0ff;
+    --code-type: #ffa657;
+    --code-function: #d2a8ff;
+    --code-tag: #7ee787;
   }
 }
 
@@ -39,6 +53,17 @@ li { margin: 0.2rem 0; }
 
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; }
 pre { overflow-x: auto; padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: 6px; line-height: 1.5; }
+
+/* Rouge syntax highlighting tokens */
+.highlight :is(.c, .c1, .cm, .cd, .cs, .ch) { color: var(--code-comment); }
+.highlight :is(.k, .kd, .kn, .kr, .ks, .kt, .cp, .ow) { color: var(--code-keyword); }
+.highlight :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) { color: var(--code-string); }
+.highlight :is(.kc, .kp, .m, .mi, .mf, .mh, .mo, .mb, .il, .no, .na, .nb, .nl) { color: var(--code-constant); }
+.highlight :is(.nc, .nn) { color: var(--code-type); }
+.highlight :is(.nf, .fm, .nd) { color: var(--code-function); }
+.highlight .nt { color: var(--code-tag); }
+/* Rouge marks Java method calls as attributes */
+.language-java .highlight .na { color: var(--code-function); }
 
 .site-header, .site-footer nav {
   display: flex;
